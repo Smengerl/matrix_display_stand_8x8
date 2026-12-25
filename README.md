@@ -58,6 +58,7 @@ All printable parts and preview images are located in the `print/stl/` and `prin
 
 | Filename | Thumbnail | Notes |
 | -------- | --------  | ----- | 
+| `base_box.stl`| <img src="./print/png/base_box.png" width="300"/> | Base box |
 | `base_box_cover.stl`| <img src="./print/png/base_box_cover.png" width="300"/> | Cover for the base |
 | `display_cover.stl` | <img src="./print/png/display_cover.png" width="300"/> | Display cover |
 | `display_diffusor.stl` | <img src="./print/png/display_diffusor.png" width="300"/> | Display diffuser - print in translucent PLA |
@@ -70,6 +71,24 @@ All printable parts and preview images are located in the `print/stl/` and `prin
 - **Material:** PETG or PLA recommended
 - **Diffuser:** Print in transparent or semi-transparent material; PLA works best for smooth surfaces and even light distribution
 - **Grid:** Recommended to print in black, especially when using blackened acrylic plate
+
+### Print time and material
+
+**Slicer settings:** Bambu Studio, printer Bambu Lab H2D 0.4 mm nozzle, process *0.20mm Standard @BBL H2D* (2 walls, 5 top / 3 bottom layers), textured PEI plate, one part per plate. PLA, 15 % grid infill, no supports.
+
+The STL files are already turned into print orientation: load them as they are (the picture shows each part on the bed). Times and weights are slicer estimates, not measured prints.
+
+**Stand**
+
+| Part | On the print bed | Qty | Orientation | Time each | Weight each |
+| ---- | ---------------- | --- | ----------- | --------- | ----------- |
+| `base_box.stl` | <img src="print/png/base_box.png" width="200"/> | 1 | as loaded | 40 min | 18 g |
+| `base_box_cover.stl` | <img src="print/png/base_box_cover.png" width="200"/> | 1 | as loaded | 17 min | 6.7 g |
+| `display_frame_base.stl` | <img src="print/png/display_frame_base.png" width="200"/> | 1 | as loaded | 25 min | 14 g |
+| `display_grid.stl` | <img src="print/png/display_grid.png" width="200"/> | 1 | as loaded | 22 min | 7.1 g |
+| `display_diffusor.stl` | <img src="print/png/display_diffusor.png" width="200"/> | 1 | as loaded | 52 min | 14 g |
+| `display_cover.stl` | <img src="print/png/display_cover.png" width="200"/> | 1 | as loaded | 18 min | 7.0 g |
+| **Total** | | | | **2 h 55 min** | **68 g** |
 
 ## Bill of Materials
 

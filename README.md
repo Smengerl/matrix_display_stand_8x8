@@ -100,7 +100,8 @@ The STL files are already turned into print orientation: load them as they are (
 
 ## Hardware Requirements
 
-- 6× M3×10mm cylinder head screws 
+- 2× M3×10mm cylinder head screws (frame base)
+- 4× M3×10mm countersunk screws (base cover) 
 - 4× M3×6mm cylinder head screws 
 - 6× M2×4mm cylinder head screws 
 
@@ -116,7 +117,7 @@ The STL files are already turned into print orientation: load them as they are (
 4. **Add diffuser:** Place the diffuser and insert the diffuser grid
 5. **Install acrylic panel:** Cut the acrylic plate to size and glue it into the display cover
 6. **Final assembly:** Place the display cover on top and optionally secure with adhesive
-7. **Close base:** Attach the base cover and secure with 4× M3×10mm screws
+7. **Close base:** Attach the base cover and secure with 4× M3×10mm countersunk screws
 
 See the assembly animation below for visual guidance:
 
@@ -315,11 +316,11 @@ Electric vehicle connected but charging disabled<br>
 
 1. Register the ESP32 with ESPHome (e.g., via ESPHome Web).
 2. Rename the device to matrix-display (so that `color-matrix-display.yaml` is the .yaml of your ESP home configuration for the device)
-3. Copy the contents of [./ha_scripts](././ha_scripts) to the folder `[homeassistant]/config/esphome`, replacing `color-matrix-display.yaml` and include the images subfolder.
+3. Copy the contents of [./ha_scripts](./ha_scripts) to the folder `[homeassistant]/config/esphome`, replacing `color-matrix-display.yaml` and include the images subfolder.
 4. Customize the entity names in the yaml according to your configuration
 5. Open `color-matrix-display.yaml` in ESPHome and upload the configuration to the device.
 6. Once installed, the device will appear in Home Assistant. Set up the device giving it a name 
-7. The device will show up in Home Assistant under the ESPHome integration. There you can change the default brigtness or see debug information
+7. The device will show up in Home Assistant under the ESPHome integration. There you can change the default brightness or see debug information
 
 
 
@@ -336,7 +337,7 @@ This project is licensed under the Creative Commons Attribution-ShareAlike 4.0 I
 
 ## Author
 
-- Simon Gerlach - [GitHub Profile](https://github.com/Smenger)
+- Simon Gerlach - [GitHub Profile](https://github.com/Smengerl)
 
 ---
 

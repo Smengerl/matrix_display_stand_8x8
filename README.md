@@ -43,12 +43,16 @@ This project provides a clean, professional-looking stand for standard 8x8 WS281
 
 | Example | Rendering |
 | --------- | --------- | 
-| <img src="./print/example_usage.jpg" width="300" alt="Example usage"> | <img src="./print/zsb/full.png" width="300" alt="Rendering"> | 
+| <img src="./print/example_usage.jpg" width="300" alt="Example usage"> | <img src="./print/rendering/front.png" width="300" alt="Rendering"> | 
 
 
 | Perspective 1 | Perspective 2 | Perspective 3 |
 | -------- | -------- | -------- |
 | <img src="./print/example_1.jpg" width="300" alt="Example 1"> | <img src="./print/example_2.jpg" width="300" alt="Example 2"> | <img src="./print/example_3.jpg" width="300" alt="Example 3"> |
+
+| LED matrix in the frame base | ESP32 in the base (seen from below) | Back |
+| -------- | -------- | -------- |
+| <img src="./print/rendering/display.png" width="300" alt="LED matrix without cover, grid and diffuser"> | <img src="./print/rendering/base.png" width="300" alt="Open base with ESP32"> | <img src="./print/rendering/back.png" width="300" alt="Back"> |
 
 
 
@@ -94,28 +98,32 @@ The STL files are already turned into print orientation: load them as they are (
 
 | Unit Price | Quantity | Part Name                   | Example Link | Notes |
 | ---------- | -------- | -------------------------- | ------------ | ----- |
-| $5         | 1        | ESP32 Dev Module           | [AliExpress](https://de.aliexpress.com/item/1005006474308440.html) | USB-C version recommended |
-| $2         | 1        | Semi-transparent Acrylic Board | [AliExpress](https://de.aliexpress.com/item/32857098929.html) | Optional. Best results with semi-transparent black acrylic (2mm thick). Thinner sheets may require adhesive. |
-| $2         | 1        | WS2812B 8x8 LED Matrix Module | [AliExpress](https://de.aliexpress.com/item/1005007398953448.html) | Standard 8x8 matrix |
+| $5         | 1        | ESP32 Dev Module           | [AliExpress](https://de.aliexpress.com/item/1005006474308440.html) | USB-C version recommended. Board with 30 pins, about 28 × 52 mm, four holes 23 × 47.5 mm apart. **Without soldered pin headers:** they do not fit above the base cover. |
+| $2         | 1        | Semi-transparent Acrylic Board | [AliExpress](https://de.aliexpress.com/item/32857098929.html) | Optional. Best results with semi-transparent black acrylic (2mm thick), cut to 73.5 × 76 mm with 4.5 mm corner radius. Thinner sheets may require adhesive. |
+| $2         | 1        | WS2812B 8x8 LED Matrix Module | [AliExpress](https://de.aliexpress.com/item/1005007398953448.html) | 65.5 × 67 mm with six holes for M2: two rows of three, rows 48.8 mm apart, 25.5 mm within a row. Compare before you order, there are versions with other sizes and holes. |
 
 ## Hardware Requirements
 
-- 2× M3×10mm cylinder head screws (frame base)
-- 4× M3×10mm countersunk screws (base cover) 
-- 4× M3×6mm cylinder head screws 
-- 6× M2×4mm cylinder head screws 
+| Quantity | Screw | Joint |
+| -------- | ----- | ----- |
+| 6 | M2×4 mm cylinder head | LED matrix to frame base |
+| 4 | M3×6 mm cylinder head | ESP32 to base |
+| 2 | M3×10 mm cylinder head | Frame base to base |
+| 4 | M3×10 mm countersunk | Base cover to base |
+
+All screws cut their thread into the plastic (core holes 1.6 mm for M2, 2.5 mm for M3). Tighten them by hand only.
 
 ## Assembly Instructions
 
-1. **Mount ESP32:** Secure the ESP32 to the base using 4× M3×6mm screws
-2. **Attach frame base:** Mount the display frame base to the base using 2× M3×10mm screws
+1. **Mount ESP32:** Put the ESP32 into the base with the components towards the posts and the USB socket at the opening. Secure it using 4× M3×6mm screws
+2. **Attach frame base:** Mount the display frame base to the base using 2× M3×10mm screws, from the display side. The LED matrix covers them later
 3. **Install LED matrix:** 
    - Solder wires to the LED matrix
    - Route the cable through the opening between the display frame base and the base
-   - Connect to the ESP32
+   - Connect to the ESP32: 5V, GND and the data input (DIN) to GPIO32, as set in `ha_scripts/color-matrix-display.yaml`
    - Secure the display to the display frame base using 6× M2×4mm screws
 4. **Add diffuser:** Place the diffuser and insert the diffuser grid
-5. **Install acrylic panel:** Cut the acrylic plate to size and glue it into the display cover
+5. **Install acrylic panel:** Cut the acrylic plate to 73.5 × 76 mm, break its edges and glue it into the display cover
 6. **Final assembly:** Place the display cover on top and optionally secure with adhesive
 7. **Close base:** Attach the base cover and secure with 4× M3×10mm countersunk screws
 
@@ -329,7 +337,7 @@ Electric vehicle connected but charging disabled<br>
 
 Contributions are welcome! Please see `CONTRIBUTING.md` for details and follow the `CODE_OF_CONDUCT.md` when contributing.
 
-All .stl, .png, and assembly pictures are automatically exported via my Fusion add-in, see [here](https://github.com/smengerl/fusion-exporter)
+The STL files, part pictures and renderings are exported from the Fusion design with my [AutoExporter](https://github.com/Smengerl/fusion-exporter), see `CLAUDE.md`.
 
 ## License
 

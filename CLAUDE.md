@@ -5,9 +5,26 @@
 | Files | Source |
 | ----- | ------ |
 | `print/stl`, `print/png`, `print/zsb/full.png`, `print/rendering` | Fusion design `WS2812_Single`, [AutoExporter](#exporting-the-print-files) |
-| `print/assembly.gif` | older animation, not in the design: there is no storyboard yet |
+| `print/assembly.gif` | Fusion design `WS2812_Single`, storyboard `Montage` in the workspace *Animation*, [video](#assembly-animation) |
 | `print/zsb/base.png`, `print/zsb/display.png` | left over from an earlier exporter, not regenerated and not used |
 | `print/example_*` | photos and recordings |
+
+## Assembly animation
+
+`print/assembly.gif` is the storyboard `Montage` of the design `WS2812_Single` (20 s), published as a video and converted to GIF.
+It follows the assembly steps in `README.md`: if a step changes there, change the storyboard too.
+
+1. Open `WS2812_Single`, switch to the workspace *Animation* and activate the storyboard `Montage`.
+2. Switch view recording **on** (*View*), otherwise the video ignores the camera moves. While it is on, do not zoom, pan or
+   orbit: each move is recorded.
+3. *Publish > Publish Video*: current storyboard, 800 x 600. Save as MP4 on the computer, outside this repository.
+4. Convert it from the root of this repository, with the path of the video instead of `stand.mp4`:
+
+   ```bash
+   ffmpeg -y -i stand.mp4 -vf "fps=10,split[a][b];[a]palettegen=max_colors=64:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle" -loop 0 print/assembly.gif
+   ```
+
+5. Close the design without saving.
 
 ## Exporting the print files
 
@@ -27,7 +44,8 @@ Expected result: six STL files and pictures named in `README.md`, `print/zsb/ful
 
 ### Settings in the Fusion design
 
-- The six printed parts are bodies of the root component and have a print bed face.
+- Each of the six printed parts is a component of its own with one body and has a print bed face. The storyboard can only move components,
+  not bodies of the root component.
 - Excluded from print: `frame_window` (acrylic, 73.5 x 76 x 2 mm), `_ESP32`, `_LED_Matrix` and the four screw components.
 - The electronics are simplified. From data: matrix board 65.5 x 67 mm, ESP32 board 28.2 x 51.8 mm. From the printed parts: hole
   patterns and LED pitch (8.14 x 8.5 mm). Assumed: thickness of the matrix board (1 mm), heights and small components.

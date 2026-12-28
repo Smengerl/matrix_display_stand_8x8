@@ -64,3 +64,8 @@ Expected result: six STL files and pictures named in `README.md`, `print/zsb/ful
 - Compare the screws in `README.md` with the screw components: 6 x M2x4, 4 x M3x6, 2 x M3x10, 4 x M3x10 countersunk.
 - If an STL changed, slice it again and update weight and print time in `README.md`.
 - The design is kept read-only (limit of 10 editable documents). If you unlock it for a change, save and lock it again.
+
+## Fusion archive
+
+`print/fusion_export.f3d` is the complete design `WS2812_Single` including the storyboard. It has no linked parts, so Fusion offers *f3d* instead of *f3z*. Save the design first, wait until the
+upload is finished, then *File > Export*, type *f3d*, on the computer. Do not switch to another design until the file is there.

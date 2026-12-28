@@ -51,7 +51,8 @@ Expected result: six STL files and pictures named in `README.md`, `print/zsb/ful
   patterns and LED pitch (8.14 x 8.5 mm). Assumed: thickness of the matrix board (1 mm), heights and small components.
 - Holes: M2 core holes in `Bohrung1`, M3 core holes in `Bohrung2`, `Bohrung4`, `Bohrung5`. `Bohrung6` (frame base) is a 3.4 mm
   clearance hole, so that the screw pulls the frame base against the base.
-- Materials: `PLA` for the diffuser, `PETG` for all other printed parts. A new material also resets the colour.
+- Materials: `PLA` for the diffuser, `PETG` for all other printed parts. A new material also resets the colour: the four housing parts
+  have the appearance `PETG dunkelgrau`.
 - `frame_window` has its own appearance `Acryl schwarz getönt`. The library glass looks grey in front of the white diffuser.
 - Named views (`fusion_export.py --doc WS2812_Single views`): `front`, `back`, `base` (without cover), `display` (without cover,
   acrylic, grid and diffuser). For `full.png` show everything and set the view from the front.

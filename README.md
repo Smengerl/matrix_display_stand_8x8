@@ -64,11 +64,11 @@ All printable parts and preview images are located in the `print/stl/` and `prin
 | ---- | ---------------- | ----- | ---------- | ------ |
 | `base_box.stl` | <img src="print/png/base_box.png" width="200"/> | Base box | 40 min | 18 g |
 | `base_box_cover.stl` | <img src="print/png/base_box_cover.png" width="200"/> | Cover for the base | 17 min | 6.7 g |
-| `display_frame_base.stl` | <img src="print/png/display_frame_base.png" width="200"/> | Frame base | 25 min | 14 g |
+| `display_frame_base.stl` | <img src="print/png/display_frame_base.png" width="200"/> | Frame base | 26 min | 14 g |
 | `display_grid.stl` | <img src="print/png/display_grid.png" width="200"/> | Grid for diffuser - print in black | 22 min | 7.1 g |
 | `display_diffusor.stl` | <img src="print/png/display_diffusor.png" width="200"/> | Display diffuser - print in translucent PLA | 52 min | 14 g |
-| `display_cover.stl` | <img src="print/png/display_cover.png" width="200"/> | Display cover | 18 min | 7.0 g |
-| **Total** | | | **2 h 55 min** | **68 g** |
+| `display_cover.stl` | <img src="print/png/display_cover.png" width="200"/> | Display cover | 19 min | 7.1 g |
+| **Total** | | | **2 h 57 min** | **68 g** |
 
 **Slicer settings:** Bambu Studio, printer Bambu Lab H2D 0.4 mm nozzle, process *0.20mm Standard @BBL H2D* (2 walls, 5 top / 3 bottom layers), textured PEI plate, one part per plate. PLA, 15 % grid infill, no supports.
 
@@ -115,7 +115,7 @@ All screws cut their thread into the plastic (core holes 1.6 mm for M2, 2.5 mm f
    - Secure the display to the display frame base using 6× M2×4mm screws
 4. **Add diffuser:** Place the diffuser and insert the diffuser grid
 5. **Install acrylic panel:** Cut the acrylic plate to 73.5 × 76 mm, break its edges and glue it into the display cover
-6. **Final assembly:** Place the display cover on top and optionally secure with adhesive
+6. **Final assembly:** Push the display cover onto the frame base until it snaps in on the left and right
 7. **Close base:** Attach the base cover and secure with 4× M3×10mm countersunk screws
 
 See the assembly animation below for visual guidance:

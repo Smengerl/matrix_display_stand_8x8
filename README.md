@@ -43,7 +43,7 @@ This project provides a clean, professional-looking stand for standard 8x8 WS281
 
 | Example | Rendering |
 | --------- | --------- | 
-| <img src="./print/example_usage.jpg" width="300" alt="Example usage"> | <img src="./print/rendering/front.png" width="300" alt="Rendering"> | 
+| <img src="./print/example_usage.jpg" width="300" alt="Example usage"> | <img src="./print/hero.jpg" width="300" alt="Rendering with battery level and grid export on the display"> | 
 
 
 | Perspective 1 | Perspective 2 | Perspective 3 |

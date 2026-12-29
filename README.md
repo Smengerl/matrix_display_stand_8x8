@@ -88,6 +88,10 @@ The STL files are already turned into print orientation: load them as they are (
 | $5         | 1        | ESP32 Dev Module           | [AliExpress](https://de.aliexpress.com/item/1005006474308440.html) | USB-C version recommended. Board with 30 pins, about 28 × 52 mm, four holes 23 × 47.5 mm apart. **Without soldered pin headers:** they do not fit above the base cover. |
 | $2         | 1        | Semi-transparent Acrylic Board | [AliExpress](https://de.aliexpress.com/item/32857098929.html) | Optional. Best results with semi-transparent black acrylic (2mm thick), cut to 73.5 × 76 mm with 4.5 mm corner radius. Thinner sheets may require adhesive. |
 | $2         | 1        | WS2812B 8x8 LED Matrix Module | [AliExpress](https://de.aliexpress.com/item/1005007398953448.html) | 65.5 × 67 mm with six holes for M2: two rows of three, rows 48.8 mm apart, 25.5 mm within a row. Compare before you order, there are versions with other sizes and holes. |
+|            | 6        | Screw M2×4 mm, cylinder head | | LED matrix to frame base. Alternative: M2×3. Not longer: the hole is 3 mm deep. |
+|            | 4        | Screw M3×6 mm, cylinder head | | ESP32 to base. Alternative: M3×8 (not M3×10). The holes in the board need at least 3 mm. |
+|            | 2        | Screw M3×10 mm, cylinder head | | Frame base to base. The tip sticks out about 3 mm inside the base. Alternative: M3×8. A button head (ISO 7380) leaves more room below the LED matrix. |
+|            | 4        | Screw M3×10 mm, countersunk | | Base cover to base. Alternatives: M3×8 or M3×12. |
 
 ## Hardware Requirements
 

@@ -47,13 +47,18 @@ Expected result: six STL files and pictures named in `README.md`, `print/zsb/ful
 
 - Each of the six printed parts is a component of its own with one body and has a print bed face. The storyboard can only move components,
   not bodies of the root component.
-- Excluded from print: `frame_window` (acrylic, 73.5 x 76 x 2 mm), `_ESP32`, `_LED_Matrix` and the four screw components.
+- Excluded from print: `frame_window` (acrylic, 73 x 75.5 x 2 mm, `Acryl_Spiel`), `_ESP32`, `_LED_Matrix` and the two screw components.
 - The electronics are simplified. From data: matrix board 65.5 x 67 mm, ESP32 board 28.2 x 51.8 mm. From the printed parts: hole
   patterns and LED pitch (8.14 x 8.5 mm). Assumed: thickness of the matrix board (1 mm), heights and small components.
-- Holes: M2 core holes in `Bohrung1`, M3 core holes in `Bohrung2`, `Bohrung4`, `Bohrung5`. `Bohrung6` (frame base) is a 3.4 mm
+- Holes: M2 holes in `Bohrung1`, M3 core holes in `Bohrung2`, `Bohrung4`, `Bohrung5`. `Bohrung6` (frame base) is a 3.4 mm
   clearance hole, so that the screw pulls the frame base against the base.
-- Snap fit: `Rastnoppe_links`/`_rechts` in `display_cover` (0.9 mm high, 45° flanks, 0.4 mm engagement) click into
-  `Rastnut_links`/`_rechts` in `display_frame_base` (0.6 mm deep). Not test printed yet.
+- Snap fit: four bumps `Rastnoppe_links`/`_rechts`/`_oben`/`_unten` in `display_cover` (30 mm wide, 0.7 mm high, 45°
+  flanks, 0.5 mm engagement) click into `Rastnut_*` in `display_frame_base` (0.65 mm deep). Play between cover and frame
+  base: 0.2 mm per side (`d51` in `Skizze2`). The inner fillet of the cover (`d171`, 0.2 mm) must stay small, a larger one
+  presses on the acrylic. Not test printed yet.
+- Screws: two types, `_Cylinder head screw M2x4` and `_Button head screw M3x8` (own model). Each screw is a child of the
+  part it holds. M2 core holes 1.8 mm (`Bohrung1`, `Fase_M2`), M3 core holes chamfered (`Fase_M3_*`). The counterbore in
+  the base cover (`Bohrung7`) is flat, 6.4 mm wide and 3 mm deep.
 - Materials: `PLA` for the diffuser, `PETG` for all other printed parts. A new material also resets the colour: the four housing parts
   have the appearance `PETG dunkelgrau`.
 - `frame_window` has its own appearance `Acryl schwarz getönt`. The library glass looks grey in front of the white diffuser.
@@ -65,7 +70,7 @@ Expected result: six STL files and pictures named in `README.md`, `print/zsb/ful
 - Look at the pictures, then check `git diff --stat`. A pale slanted veil over a picture is a Fusion display error:
   close the design without saving, open it again and repeat.
 - An STL can differ only in how finely curves are divided (up to 0.03 mm): that is not a change.
-- Compare the screws in `README.md` with the screw components: 6 x M2x4, 4 x M3x6, 2 x M3x10, 4 x M3x10 countersunk.
+- Compare the screws in `README.md` with the screw components: 6 x M2x4 and 10 x M3x8 button head.
 - If an STL changed, slice it again and update weight and print time in `README.md`.
 - The design is kept read-only (limit of 10 editable documents). If you unlock it for a change, save and lock it again.
 

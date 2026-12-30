@@ -12,7 +12,6 @@
 - [Example Applications](#example-applications)
 - [3D Printed Parts](#3d-printed-parts)
 - [Bill of Materials](#bill-of-materials)
-- [Hardware Requirements](#hardware-requirements)
 - [Wiring](#wiring)
 - [Assembly Instructions](#assembly-instructions)
 - [Usage Example](#usage-example-solar-and-evcc-control-display)
@@ -92,13 +91,6 @@ The STL files are already turned into print orientation: load them as they are (
 | < $1       | 1        | 3-pin plug connector with wires | | For example JST SM, plug and socket. See [Wiring](#wiring) |
 |            | 6        | Screw M2×4 mm, cylinder head | | LED matrix to frame base. Alternative: M2×3. Not longer: the hole is 3 mm deep. |
 |            | 10       | Screw M3×8 mm, button head (ISO 7380) | | All other joints: ESP32 (4), frame base (2), base cover (4). Do not use a cylinder head at the frame base, it gets too close to the LED matrix. |
-
-## Hardware Requirements
-
-| Quantity | Screw | Joint |
-| -------- | ----- | ----- |
-| 6 | M2×4 mm cylinder head | LED matrix to frame base |
-| 10 | M3×8 mm button head (ISO 7380) | ESP32 to base (4), frame base to base (2), base cover to base (4) |
 
 All screws cut their thread into the plastic (core holes 1.9 mm for M2, 2.5 mm for M3, with a chamfer at the entry). Tighten them by hand only.
 

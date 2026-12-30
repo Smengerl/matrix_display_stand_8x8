@@ -65,11 +65,11 @@ All printable parts and preview images are located in the `print/stl/` and `prin
 | ---- | ---------------- | ----- | ---------- | ------ |
 | `base_box.stl` | <img src="print/png/base_box.png" width="200"/> | Base box | 40 min | 18 g |
 | `base_box_cover.stl` | <img src="print/png/base_box_cover.png" width="200"/> | Cover for the base | 17 min | 6.7 g |
-| `display_frame_base.stl` | <img src="print/png/display_frame_base.png" width="200"/> | Frame base | 26 min | 14 g |
+| `display_frame_base.stl` | <img src="print/png/display_frame_base.png" width="200"/> | Frame base | 25 min | 14 g |
 | `display_grid.stl` | <img src="print/png/display_grid.png" width="200"/> | Grid for diffuser - print in black | 22 min | 7.1 g |
 | `display_diffusor.stl` | <img src="print/png/display_diffusor.png" width="200"/> | Display diffuser - print in translucent PLA | 52 min | 14 g |
-| `display_cover.stl` | <img src="print/png/display_cover.png" width="200"/> | Display cover | 19 min | 8.7 g |
-| **Total** | | | **2 h 57 min** | **70 g** |
+| `display_cover.stl` | <img src="print/png/display_cover.png" width="200"/> | Display cover | 19 min | 9.3 g |
+| **Total** | | | **2 h 56 min** | **71 g** |
 
 **Slicer settings:** Bambu Studio, printer Bambu Lab H2D 0.4 mm nozzle, process *0.20mm Standard @BBL H2D* (2 walls, 5 top / 3 bottom layers), textured PEI plate, one part per plate. PLA, 15 % grid infill, no supports.
 
@@ -100,7 +100,7 @@ The STL files are already turned into print orientation: load them as they are (
 | 6 | M2×4 mm cylinder head | LED matrix to frame base |
 | 10 | M3×8 mm button head (ISO 7380) | ESP32 to base (4), frame base to base (2), base cover to base (4) |
 
-All screws cut their thread into the plastic (core holes 1.8 mm for M2, 2.5 mm for M3, with a chamfer at the entry). Tighten them by hand only.
+All screws cut their thread into the plastic (core holes 1.9 mm for M2, 2.5 mm for M3, with a chamfer at the entry). Tighten them by hand only.
 
 ## Wiring
 

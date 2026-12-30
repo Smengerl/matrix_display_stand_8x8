@@ -56,9 +56,11 @@ Expected result: six STL files and pictures named in `README.md`, `print/zsb/ful
 - Snap fit: four bumps `Rastnoppe_links`/`_rechts`/`_oben`/`_unten` in `display_cover` (30 mm wide, 0.7 mm high, 45°
   flanks, 0.5 mm engagement) click into `Rastnut_*` in `display_frame_base` (0.65 mm deep). Play between cover and frame
   base: 0.2 mm per side (`d51` in `Skizze2`). The inner fillet of the cover (`d171`, 0.2 mm) must stay small, a larger one
-  presses on the acrylic. Not test printed yet.
+  presses on the acrylic. Between the acrylic and the front wall of the cover are 0.2 mm (`d57` in `Extrusion7`, depth in
+  `d53`/`d55`): without this play the snaps do not engage. The stack of window, diffuser and grid sits 1 mm in front of the
+  frame base, as measured on the printed stand. The snaps are not test printed in this state.
 - Screws: two types, `_Cylinder head screw M2x4` and `_Button head screw M3x8` (own model). Each screw is a child of the
-  part it holds. M2 core holes 1.8 mm (`Bohrung1`, `Fase_M2`), M3 core holes chamfered (`Fase_M3_*`). The counterbore in
+  part it holds. M2 core holes 1.9 mm (`Bohrung1`, `Fase_M2`, 1.8 mm was too tight), M3 core holes chamfered (`Fase_M3_*`). The counterbore in
   the base cover (`Bohrung7`) is flat, 6.4 mm wide and 3 mm deep.
 - Materials: `PLA` for the diffuser, `PETG` for all other printed parts. A new material also resets the colour: the four housing parts
   have the appearance `PETG dunkelgrau`.

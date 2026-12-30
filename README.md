@@ -13,6 +13,7 @@
 - [3D Printed Parts](#3d-printed-parts)
 - [Bill of Materials](#bill-of-materials)
 - [Hardware Requirements](#hardware-requirements)
+- [Wiring](#wiring)
 - [Assembly Instructions](#assembly-instructions)
 - [Usage Example](#usage-example-solar-and-evcc-control-display)
 - [Development](#development)
@@ -88,6 +89,7 @@ The STL files are already turned into print orientation: load them as they are (
 | $5         | 1        | ESP32 Dev Module           | [AliExpress](https://de.aliexpress.com/item/1005006474308440.html) | USB-C version recommended. Board with 30 pins, about 28 × 52 mm, four holes 23 × 47.5 mm apart. Fits with or without soldered pin headers. |
 | $2         | 1        | Semi-transparent Acrylic Board | [AliExpress](https://de.aliexpress.com/item/32857098929.html) | Optional. Best results with semi-transparent black acrylic (2mm thick), cut to 73 × 75.5 mm with about 5 mm corner radius (a larger radius is fine, a smaller one binds). Thinner sheets may require adhesive. |
 | $2         | 1        | WS2812B 8x8 LED Matrix Module | [AliExpress](https://de.aliexpress.com/item/1005007398953448.html) | 65.5 × 67 mm with six holes for M2: two rows of three, rows 48.8 mm apart, 25.5 mm within a row. Compare before you order, there are versions with other sizes and holes. |
+| < $1       | 1        | 3-pin plug connector with wires | | For example JST SM, plug and socket. See [Wiring](#wiring) |
 |            | 6        | Screw M2×4 mm, cylinder head | | LED matrix to frame base. Alternative: M2×3. Not longer: the hole is 3 mm deep. |
 |            | 10       | Screw M3×8 mm, button head (ISO 7380) | | All other joints: ESP32 (4), frame base (2), base cover (4). Do not use a cylinder head at the frame base, it gets too close to the LED matrix. |
 
@@ -100,18 +102,37 @@ The STL files are already turned into print orientation: load them as they are (
 
 All screws cut their thread into the plastic (core holes 1.8 mm for M2, 2.5 mm for M3, with a chamfer at the entry). Tighten them by hand only.
 
+## Wiring
+
+Three wires connect the matrix to the ESP32. Go by the labels on your boards, the order of the pads can differ between
+matrix versions.
+
+| ESP32 pin | Matrix pad | Note |
+| --------- | ---------- | ---- |
+| VIN (5 V from USB) | 5V | |
+| GND | GND | |
+| D32 (GPIO 32) | DIN | The input side, not DOUT. Pin set by `led_pin` in the firmware |
+
+![Wiring: LED matrix, 3-pin plug connector and ESP32](./schematics/schematic.svg)
+
+**Make the cable separable.** The matrix sits in the frame, the ESP32 in the base, and the wires are soldered on both
+boards (at the ESP32 to the pins or to its pin headers). Put a 3-pin plug connector into the cable, so that you can take
+the two parts of the housing apart later without unsoldering.
+
+All 64 LEDs at full white draw far more current than the board can supply from USB. Keep the brightness low.
+
 ## Assembly Instructions
 
-1. **Mount ESP32:** Put the ESP32 into the base with the components towards the posts and the USB socket at the opening. Secure it using 4× M3×8mm button head screws
+1. **Mount ESP32:** Solder the three wires with one half of the plug connector to the ESP32 first, see [Wiring](#wiring). Put the ESP32 into the base with the components towards the posts and the USB socket at the opening. Secure it using 4× M3×8mm button head screws
 2. **Attach frame base:** Mount the display frame base to the base using 2× M3×8mm button head screws, from the display side. The LED matrix covers them later
 3. **Install LED matrix:** 
-   - Solder wires to the LED matrix
+   - Solder the other half of the plug connector to the LED matrix
    - Route the cable through the opening between the display frame base and the base
-   - Connect to the ESP32: 5V, GND and the data input (DIN) to GPIO32, as set in `ha_scripts/color-matrix-display.yaml`
+   - Plug the connector together
    - Secure the display to the display frame base using 6× M2×4mm screws
 4. **Add diffuser:** Place the diffuser and insert the diffuser grid
 5. **Install acrylic panel:** Cut the acrylic plate to 73 × 75.5 mm, break its edges and glue it into the display cover
-6. **Final assembly:** Push the display cover onto the frame base until it snaps in on the left and right
+6. **Final assembly:** Push the display cover onto the frame base until it snaps in on all four sides
 7. **Close base:** Attach the base cover and secure with 4× M3×8mm button head screws
 
 See the assembly animation below for visual guidance:
@@ -123,202 +144,16 @@ See the assembly animation below for visual guidance:
 
 ## Usage Example: Solar and EVCC Control Display
 
-Example implementation for Home Assistant via ESPHome using animated GIFs to showcase the display's capabilities.
+One thing you can do with the display: show the state of a solar system at a glance. The left half is the charge level of
+the home battery, the right half an animation for the power flow (export, import, charging, grid only). A car icon on
+top shows a vehicle at the [EVCC](https://evcc.io) charger.
 
-This example consolidates solar system and electric vehicle charging (EVCC) status into a single icon. It demonstrates how to implement such use cases in ESPHome and can be easily adapted for other applications.
+| Exporting solar power | Charging the home battery | Grid import while charging the car |
+| --------------------- | ------------------------- | ---------------------------------- |
+| <img src="./print/example_scenario_4.gif" width="220" alt="Exporting solar power"> | <img src="./print/example_scenario_3.gif" width="220" alt="Charging the home battery"> | <img src="./print/example_scenario_1.gif" width="220" alt="Grid import while charging the car"> |
 
-### Features
-
-* Home battery charge level
-* Solar charging battery active (excess solar power stored in battery)
-* Solar feeding to grid active (hence consider solar excess charging via EVCC)
-* Battery depleted and home is now powered by grid
-* Vehicle connected to EVCC charger and charging status
-
-
-### Example Scenarios
-
-The display combines the battery indicator (left side) with power flow animations (right side) and optional EV overlays:
-
-<table>
-<tr>
-<th>Scenario</th>
-<th>Components</th>
-<th>Real Display Photo</th>
-</tr>
-
-<tr>
-<td><strong>Grid import and EV charging</strong></td>
-<td>
-• Battery: 10%<br>
-• Animation: Grid import (red)<br>
-• Overlay: Car charging enabled
-</td>
-<td>
-<img src="./print/example_scenario_1.gif" width="300" alt="Grid import with EV charging">
-</td>
-</tr>
-
-<tr>
-<td><strong>Solar charging home battery low</strong></td>
-<td>
-• Battery: 15%<br>
-• Animation: Battery Charging (blue)<br>
-</td>
-<td>
-<img src="./print/example_scenario_2.gif" width="300" alt="Solar charging home battery low">
-</td>
-</tr>
-
-<tr>
-<td><strong>Solar charging home battery full</strong></td>
-<td>
-• Battery: 95%<br>
-• Animation: Battery Charging (blue)<br>
-</td>
-<td>
-<img src="./print/example_scenario_3.gif" width="300" alt="Solar charging home battery full">
-</td>
-</tr>
-
-<tr>
-<td><strong>Solar power exporting to grid</strong></td>
-<td>
-• Battery: 100%<br>
-• Animation: Grid export (blue)<br>
-</td>
-<td>
-<img src="./print/example_scenario_4.gif" width="300" alt="Solar power exporting to grid">
-</td>
-</tr>
-
-</table>
-
-
-
-### Battery Status Indicator
-
-The left 4 pixels of the display show the battery state of charge (SOC) with a vertical battery icon:
-
-| SOC Range | Color | Fill Level |
-|-----------|-------|------------|
-| 0-10% | Empty | Empty battery outline |
-| 11-25% | 🔴 Red | 1 pixel (bottom) |
-| 26-40% | 🟡 Yellow | 2 pixels |
-| 41-55% | ⚪ White | 3 pixels |
-| 56-70% | ⚪ White | 4 pixels |
-| 71-85% | ⚪ White | 5 pixels |
-| 86-100% | ⚪ White | 6 pixels (full) |
-
-
-### Animation overlays
-
-The right 4 pixels of the display show different animations based on the current power flow and EVCC status. The animations are designed to be visually distinct and informative, allowing you to quickly understand the current state of your solar system and EV charging at a glance.
-
-<table>
-<tr>
-<th>Mode</th>
-<th>Display Animation</th>
-<th>Description</th>
-</tr>
-
-<tr>
-<td><strong>Solar Export</strong></td>
-<td>
-<img src="./ha_scripts/images/matrix_lowres/export.gif" alt="Export animation" style="image-rendering: pixelated; width: 100px;">
-</td>
-<td>
-Exporting solar power to the grid<br>
-<em>Triggered when: Power saldo > 100W</em>
-</td>
-</tr>
-
-<tr>
-<td><strong>Grid Import</strong></td>
-<td>
-<img src="./ha_scripts/images/matrix_lowres/import.gif" alt="Import animation" style="image-rendering: pixelated; width: 100px;">
-</td>
-<td>
-Importing power from the grid<br>
-<em>Triggered when: Power saldo < -100W</em>
-</td>
-</tr>
-
-<tr>
-<td><strong>Battery Charging</strong></td>
-<td>
-<img src="./ha_scripts/images/matrix_lowres/charging.gif" alt="Charging animation" style="image-rendering: pixelated; width: 100px;">
-</td>
-<td>
-Charging the home battery<br>
-<em>Triggered when: Battery charging power > 0W</em>
-</td>
-</tr>
-
-<tr>
-<td><strong>Pure Grid Power</strong></td>
-<td>
-<img src="./ha_scripts/images/matrix_lowres/grid.png" alt="Grid image" style="image-rendering: pixelated; width: 100px;">
-</td>
-<td>
-Running on pure grid power (battery depleted)<br>
-<em>Triggered when: Battery SOC ≤ 5%</em>
-</td>
-</tr>
-
-<tr>
-<td><strong>Offline</strong></td>
-<td>
-<img src="./ha_scripts/images/matrix_lowres/offline.gif" alt="Offline animation" style="image-rendering: pixelated; width: 100px;">
-</td>
-<td>
-Device disconnected from Home Assistant<br>
-<em>Shown when connection is lost</em>
-</td>
-</tr>
-
-<tr>
-<td><strong>EV Charging (Overlay)</strong></td>
-<td>
-<img src="./ha_scripts/images/matrix_lowres/car_overlay.png" alt="Car overlay" style="image-rendering: pixelated; width: 100px;">
-</td>
-<td>
-Electric vehicle connected and charging enabled<br>
-<em>Overlaid when vehicle is connected & charging enabled</em>
-</td>
-</tr>
-
-<tr>
-<td><strong>EV Connected (Overlay)</strong></td>
-<td>
-<img src="./ha_scripts/images/matrix_lowres/car_overlay_nocharge.png" alt="Car overlay no charge" style="image-rendering: pixelated; width: 100px;">
-</td>
-<td>
-Electric vehicle connected but charging disabled<br>
-<em>Overlaid when vehicle is connected but not charging</em>
-</td>
-</tr>
-
-</table>
-
-### Prerequisites
-
-- home assistant
-- ESP home
-
-
-### Installation
-
-1. Register the ESP32 with ESPHome (e.g., via ESPHome Web).
-2. Rename the device to matrix-display (so that `color-matrix-display.yaml` is the .yaml of your ESP home configuration for the device)
-3. Copy the contents of [./ha_scripts](./ha_scripts) to the folder `[homeassistant]/config/esphome`, replacing `color-matrix-display.yaml` and include the images subfolder.
-4. Customize the entity names in the yaml according to your configuration
-5. Open `color-matrix-display.yaml` in ESPHome and upload the configuration to the device.
-6. Once installed, the device will appear in Home Assistant. Set up the device giving it a name 
-7. The device will show up in Home Assistant under the ESPHome integration. There you can change the default brightness or see debug information
-
-
-
+It runs on ESPHome with Home Assistant: [`ha_scripts/color-matrix-display.yaml`](./ha_scripts/color-matrix-display.yaml).
+All states, thresholds and the installation are described in [ha_scripts/README.md](./ha_scripts/README.md).
 
 ## Development
 

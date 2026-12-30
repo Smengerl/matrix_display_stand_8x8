@@ -4,11 +4,18 @@
 [![3D Printing](https://img.shields.io/badge/3D_printing-STL-green)](#)
 [![License](https://img.shields.io/badge/license-CC%20BY--SA%204.0-blue)](http://creativecommons.org/licenses/by-sa/4.0/)
 
-<img src="./print/example_usage.jpg" alt="8x8 LED matrix display stand on a desk" width="480" />
+**Sixty-four pixels, one glance.** A small desk stand that turns a bare WS2812B matrix into a finished object: a crisp
+pixel look behind smoked acrylic, an ESP32 hidden in the base and six parts that print without supports.
+
+<img src="./print/gallery/hero.jpg" alt="Display stand showing battery level and grid export" width="820" />
+
+*Rendering without the acrylic: battery at 60 % on the left, power flowing to the grid on the right.*
 
 ## Table of Contents
 - [Summary](#summary)
 - [Features](#features)
+- [Inside](#inside)
+- [In real life](#in-real-life)
 - [Example Applications](#example-applications)
 - [3D Printed Parts](#3d-printed-parts)
 - [Bill of Materials](#bill-of-materials)
@@ -20,41 +27,44 @@
 - [Author](#author)
 
 ## Summary
-This project provides a clean, professional-looking stand for standard 8x8 WS2812B LED matrices. The modular design features a stable base, integrated ESP32 housing, and a diffuser system for optimal light distribution. Perfect for Home Assistant displays, pixel art, notifications, or custom visualizations.
 
+Put it next to your monitor and let it tell you what matters without picking up a phone: is the battery full, is the sun
+feeding the grid, is the car charging? The stand takes a standard 8×8 WS2812B matrix, tilts it towards you and keeps all
+the electronics out of sight. ESPHome and Home Assistant work out of the box, anything else that drives WS2812B works too.
+
+<img src="./print/example_usage.jpg" alt="The finished stand on a desk" width="820" />
 
 ## Features
 
-- **✨ Clean aesthetics** - Semi-transparent acrylic cover plus a modular diffuser and grid system create a sleek look with retro pixel optics
+- **✨ Clean look** - Smoked acrylic, diffuser and black grid turn 64 LEDs into sharp, separate pixels
+- **🧩 Modular** - Held together by screws and a snap-on cover, so it can be opened again
+- **🖨️ Easy to print** - Six parts, no supports, about three hours and 71 g of filament
 - **💰 Budget-friendly** - Complete build for under $10 in components
-- **🔌 Smart integration** - ESP32-based with WiFi for Home Assistant and IoT applications
-- **🎨 Versatile display** - Status displays, notifications, pixel art, weather info or custom animations
-- **🛠️ Easy assembly** - Desktop stand that prints without supports, built with common hardware; works with standard 8x8 WS2812B LED matrices
+- **🔌 Smart** - ESP32 with WiFi for Home Assistant and IoT projects
+
+## Inside
+
+Every layer has one job: the matrix makes the light, the diffuser spreads it, the grid keeps the pixels apart, the acrylic
+hides it all while the display is dark, and the cover snaps on to hold the stack together.
+
+<img src="./print/gallery/exploded.jpg" alt="Exploded view of all layers" width="820" />
+
+| LED matrix in the frame base | ESP32 in the base | Clean back with USB-C |
+| :--------: | :--------: | :--------: |
+| <img src="./print/gallery/matrix.jpg" width="270" alt="LED matrix screwed into the frame base"> | <img src="./print/gallery/base.jpg" width="270" alt="Open base with ESP32, seen from below"> | <img src="./print/gallery/back.jpg" width="270" alt="Back with the USB socket"> |
+
+## In real life
+
+| | | |
+| -------- | -------- | -------- |
+| <img src="./print/example_1.jpg" width="270" alt="Printed stand, example 1"> | <img src="./print/example_2.jpg" width="270" alt="Printed stand, example 2"> | <img src="./print/example_3.jpg" width="270" alt="Printed stand, example 3"> |
 
 ## Example Applications
 
 * Home Assistant status display
-* Solar/battery monitoring
-* Weather display
-* Notifications
-* Pixel art animations
-* Retro game displays
-* Music visualizer
-
-| Example | Rendering |
-| --------- | --------- | 
-| <img src="./print/example_usage.jpg" width="300" alt="Example usage"> | <img src="./print/hero.jpg" width="300" alt="Rendering with battery level and grid export on the display"> | 
-
-
-| Perspective 1 | Perspective 2 | Perspective 3 |
-| -------- | -------- | -------- |
-| <img src="./print/example_1.jpg" width="300" alt="Example 1"> | <img src="./print/example_2.jpg" width="300" alt="Example 2"> | <img src="./print/example_3.jpg" width="300" alt="Example 3"> |
-
-| LED matrix in the frame base | ESP32 in the base (seen from below) | Back |
-| -------- | -------- | -------- |
-| <img src="./print/rendering/display.png" width="300" alt="LED matrix without cover, grid and diffuser"> | <img src="./print/rendering/base.png" width="300" alt="Open base with ESP32"> | <img src="./print/rendering/back.png" width="300" alt="Back"> |
-
-
+* Solar and battery monitoring (see the [usage example](#usage-example-solar-and-evcc-control-display))
+* Weather, notifications and timers
+* Pixel art, retro animations and music visualizer
 
 ## 3D Printed Parts 
 
@@ -130,9 +140,6 @@ All 64 LEDs at full white draw far more current than the board can supply from U
 See the assembly animation below for visual guidance:
 
 <img src="./print/assembly.gif" alt="Assembly animation">
-
-
-
 
 ## Usage Example: Solar and EVCC Control Display
 

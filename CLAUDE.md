@@ -5,7 +5,7 @@
 | Files | Source |
 | ----- | ------ |
 | `print/stl`, `print/png`, `print/zsb`, `print/rendering` | Fusion design `WS2812_Single`, [AutoExporter](#exporting-the-print-files) |
-| `print/hero.jpg` | composed by `python3 print/hero.py` from `print/rendering/front.png`: run it again after an export |
+| `print/gallery` (pictures in the README) | Fusion design `WS2812_Single`, [`print/render_gallery.py`](#gallery-renderings) |
 | `schematics/schematic.svg` | written by `python3 schematics/schematic.py`: change the wiring there |
 | `print/assembly.gif` | Fusion design `WS2812_Single`, storyboard `Montage` in the workspace *Animation*, [video](#assembly-animation) |
 | `print/example_*` | photos and recordings |
@@ -85,6 +85,13 @@ Expected result: six STL files and pictures named in `README.md`, `print/zsb/ful
 After a change to a `Rast*` sketch or feature run `design.computeAll()` and check the bumps on all sides: the incremental
 recompute has cut bumps off and once left the cover with a volume of 0. `computeAll()` resets the appearances of the
 electronics bodies and the M2 screw to steel: set them back before saving, then check the renderings.
+
+## Gallery renderings
+
+`print/render_gallery.py` renders the README pictures with Fusion's local renderer (a few minutes at 1600 x 1200). Run it
+after a change that shows: open `WS2812_Single` read-only and without unsaved changes, run the script in Fusion (MCP or
+*Scripts and Add-Ins*), then close the design **without saving**. Motif, camera angles and exploded offsets are at the top
+of the script and in it. `print/rendering` still comes from the AutoExporter and is not shown in the README.
 
 ## Fusion archive
 

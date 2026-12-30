@@ -4,11 +4,10 @@
 
 | Files | Source |
 | ----- | ------ |
-| `print/stl`, `print/png`, `print/zsb/full.png`, `print/rendering` | Fusion design `WS2812_Single`, [AutoExporter](#exporting-the-print-files) |
+| `print/stl`, `print/png`, `print/zsb`, `print/rendering` | Fusion design `WS2812_Single`, [AutoExporter](#exporting-the-print-files) |
 | `print/hero.jpg` | composed by `python3 print/hero.py` from `print/rendering/front.png`: run it again after an export |
 | `schematics/schematic.svg` | written by `python3 schematics/schematic.py`: change the wiring there |
 | `print/assembly.gif` | Fusion design `WS2812_Single`, storyboard `Montage` in the workspace *Animation*, [video](#assembly-animation) |
-| `print/zsb/base.png`, `print/zsb/display.png` | left over from an earlier exporter, not regenerated and not used |
 | `print/example_*` | photos and recordings |
 
 ## Assembly animation
@@ -41,13 +40,16 @@ With `WS2812_Single` open and active in Fusion, run from the root of this reposi
     --render-width 842 --render-height 632
 ```
 
-Expected result: six STL files and pictures named in `README.md`, `print/zsb/full.png` and the renderings `front`, `back`,
+Expected result: six STL files and pictures named in `README.md`, `print/zsb/full.png`, `base.png`, `display.png` and the renderings `front`, `back`,
 `base`, `display`. The renderings take a few minutes.
 
 ### Settings in the Fusion design
 
-- Each of the six printed parts is a component of its own with one body and has a print bed face. The storyboard can only move components,
-  not bodies of the root component.
+- Two assemblies: `base` (`base_box`, `_ESP32`, `base_box_cover`, 8 x M3) and `display` (`display_frame_base`, `_LED_Matrix`,
+  `display_diffusor`, `display_grid`, `frame_window`, `display_cover`, 6 x M2, 2 x M3). Each becomes a picture in `print/zsb`.
+- Each of the six printed parts is a component of its own with one body and no children, and has a print bed face. Screws and
+  electronics are siblings of the parts inside the assembly, never children: otherwise the exporter takes the part for an
+  assembly and the screws show in its picture. The storyboard can only move components, not bodies of the root component.
 - Excluded from print: `frame_window` (acrylic, 73 x 75.5 x 2 mm, `Acryl_Spiel`), `_ESP32`, `_LED_Matrix` and the two screw components.
 - The electronics are simplified. From data: matrix board 65.5 x 67 mm, ESP32 board 28.2 x 51.8 mm. From the printed parts: hole
   patterns and LED pitch (8.14 x 8.5 mm). Assumed: thickness of the matrix board (1 mm), heights and small components.
@@ -61,13 +63,12 @@ Expected result: six STL files and pictures named in `README.md`, `print/zsb/ful
   presses on the acrylic. Between the acrylic and the front wall of the cover are 0.2 mm (`d57` in `Extrusion7`, depth in
   `d53`/`d55`): without this play the snaps do not engage. The stack of window, diffuser and grid sits 1.5 mm in front of the
   frame base, as measured on the printed stand.
-- Screws: two types, `_Cylinder head screw M2x4` and `_Button head screw M3x8` (own model). Each screw is a child of the
-  part it holds. M2 core holes 1.9 mm (`Bohrung1`, `Fase_M2`, 1.8 mm was too tight), M3 core holes chamfered (`Fase_M3_*`). The counterbore in
+- Screws: two types, `_Cylinder head screw M2x4` and `_Button head screw M3x8` (own model). M2 core holes 1.9 mm (`Bohrung1`, `Fase_M2`, 1.8 mm was too tight), M3 core holes chamfered (`Fase_M3_*`). The counterbore in
   the base cover (`Bohrung7`) is flat, 6.4 mm wide and 3 mm deep.
 - Materials: `PLA` for the diffuser, `PETG` for all other printed parts. A new material also resets the colour: the four housing parts
   have the appearance `PETG dunkelgrau`.
 - `frame_window` has its own appearance `Acryl schwarz getönt`. The library glass looks grey in front of the white diffuser.
-- Named views (`fusion_export.py --doc WS2812_Single views`): `front`, `back`, `base` (without cover), `display` (without cover,
+- Named views (`fusion_export.py --doc WS2812_Single views`): `front`, `back`, `base` (without the base cover and its screws), `display` (without cover,
   acrylic, grid and diffuser). For `full.png` show everything and set the view from the front.
 
 ### After the export

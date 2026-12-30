@@ -67,8 +67,8 @@ All printable parts and preview images are located in the `print/stl/` and `prin
 | `display_frame_base.stl` | <img src="print/png/display_frame_base.png" width="200"/> | Frame base | 25 min | 14 g |
 | `display_grid.stl` | <img src="print/png/display_grid.png" width="200"/> | Grid for diffuser - print in black | 22 min | 7.1 g |
 | `display_diffusor.stl` | <img src="print/png/display_diffusor.png" width="200"/> | Display diffuser - print in translucent PLA | 52 min | 14 g |
-| `display_cover.stl` | <img src="print/png/display_cover.png" width="200"/> | Display cover | 19 min | 9.3 g |
-| **Total** | | | **2 h 56 min** | **71 g** |
+| `display_cover.stl` | <img src="print/png/display_cover.png" width="200"/> | Display cover | 22 min | 9.5 g |
+| **Total** | | | **2 h 59 min** | **71 g** |
 
 **Slicer settings:** Bambu Studio, printer Bambu Lab H2D 0.4 mm nozzle, process *0.20mm Standard @BBL H2D* (2 walls, 5 top / 3 bottom layers), textured PEI plate, one part per plate. PLA, 15 % grid infill, no supports.
 

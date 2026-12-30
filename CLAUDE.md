@@ -53,12 +53,14 @@ Expected result: six STL files and pictures named in `README.md`, `print/zsb/ful
   patterns and LED pitch (8.14 x 8.5 mm). Assumed: thickness of the matrix board (1 mm), heights and small components.
 - Holes: M2 holes in `Bohrung1`, M3 core holes in `Bohrung2`, `Bohrung4`, `Bohrung5`. `Bohrung6` (frame base) is a 3.4 mm
   clearance hole, so that the screw pulls the frame base against the base.
-- Snap fit: four bumps `Rastnoppe_links`/`_rechts`/`_oben`/`_unten` in `display_cover` (30 mm wide, 0.7 mm high, 45°
-  flanks, 0.5 mm engagement) click into `Rastnut_*` in `display_frame_base` (0.65 mm deep). Play between cover and frame
+- Snap fit: two bumps per side in `display_cover` (`Rastnoppe_links`/`_rechts`/`_oben`/`_unten`, two profiles each,
+  12 mm wide, 0.85 mm high, 45° flanks, centred 22 mm either side of the middle) click into `Rastnut_*` in
+  `display_frame_base` (0.8 mm deep), 0.65 mm engagement. The cover is printed and fits, but with one 30 mm bump per side
+  (0.5 mm engagement) it held too weakly. The present snaps are not test printed. Play between cover and frame
   base: 0.2 mm per side (`d51` in `Skizze2`). The inner fillet of the cover (`d171`, 0.2 mm) must stay small, a larger one
   presses on the acrylic. Between the acrylic and the front wall of the cover are 0.2 mm (`d57` in `Extrusion7`, depth in
-  `d53`/`d55`): without this play the snaps do not engage. The stack of window, diffuser and grid sits 1 mm in front of the
-  frame base, as measured on the printed stand. The snaps are not test printed in this state.
+  `d53`/`d55`): without this play the snaps do not engage. The stack of window, diffuser and grid sits 1.5 mm in front of the
+  frame base, as measured on the printed stand.
 - Screws: two types, `_Cylinder head screw M2x4` and `_Button head screw M3x8` (own model). Each screw is a child of the
   part it holds. M2 core holes 1.9 mm (`Bohrung1`, `Fase_M2`, 1.8 mm was too tight), M3 core holes chamfered (`Fase_M3_*`). The counterbore in
   the base cover (`Bohrung7`) is flat, 6.4 mm wide and 3 mm deep.
@@ -76,6 +78,12 @@ Expected result: six STL files and pictures named in `README.md`, `print/zsb/ful
 - Compare the screws in `README.md` with the screw components: 6 x M2x4 and 10 x M3x8 button head.
 - If an STL changed, slice it again and update weight and print time in `README.md`.
 - The design is kept read-only (limit of 10 editable documents). If you unlock it for a change, save and lock it again.
+
+### Changing the snaps
+
+After a change to a `Rast*` sketch or feature run `design.computeAll()` and check the bumps on all sides: the incremental
+recompute has cut bumps off and once left the cover with a volume of 0. `computeAll()` resets the appearances of the
+electronics bodies and the M2 screw to steel: set them back before saving, then check the renderings.
 
 ## Fusion archive
 

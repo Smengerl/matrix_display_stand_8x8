@@ -6,6 +6,7 @@
 | ----- | ------ |
 | `print/stl`, `print/png`, `print/zsb/full.png`, `print/rendering` | Fusion design `WS2812_Single`, [AutoExporter](#exporting-the-print-files) |
 | `print/hero.jpg` | composed by `python3 print/hero.py` from `print/rendering/front.png`: run it again after an export |
+| `schematics/schematic.svg` | written by `python3 schematics/schematic.py`: change the wiring there |
 | `print/assembly.gif` | Fusion design `WS2812_Single`, storyboard `Montage` in the workspace *Animation*, [video](#assembly-animation) |
 | `print/zsb/base.png`, `print/zsb/display.png` | left over from an earlier exporter, not regenerated and not used |
 | `print/example_*` | photos and recordings |
